@@ -33,6 +33,14 @@ const CertificatePrint = () => {
 
   const handlePrint = useReactToPrint({
     content: () => componentRef.current,
+    // Print on the named "course-certificate" page (A4 portrait, no margins,
+    // defined in CertificatePrint.css). In production all CSS is bundled
+    // together and plain @page rules from other prints (e.g. the landscape
+    // Internship certificate) would otherwise split this into 2 pages.
+    pageStyle: `
+      @page course-certificate { size: A4 portrait !important; margin: 0 !important; }
+      html, body { page: course-certificate; margin: 0 !important; padding: 0 !important; }
+    `,
   });
 
   //const [certificatePrint, setCertificatePrint] = useState("");

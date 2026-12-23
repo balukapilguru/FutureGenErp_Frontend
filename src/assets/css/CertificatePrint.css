@@ -192,9 +192,22 @@
    Print styles
    ============================================================ */
 @media print {
-  @page {
-    size: A4 portrait;
-    margin: 0;
+  /* All CSS files are merged into one global bundle in production, so plain
+     "@page" rules from other print pages (e.g. "A4 landscape !important" in
+     InternshipCertificate.css) would also apply here and split this
+     certificate over 2 pages. A *named* page outranks any plain @page rule,
+     whatever order the stylesheets are in, and it is only used by a body
+     that contains this certificate, so other prints are not affected. */
+  @page course-certificate {
+    size: A4 portrait !important;
+    margin: 0 !important;
+  }
+
+  body:has(.cert-page-wrap),
+  html:has(.cert-page-wrap) {
+    page: course-certificate;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   * {
