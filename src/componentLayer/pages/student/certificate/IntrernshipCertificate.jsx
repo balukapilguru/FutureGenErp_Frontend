@@ -10,7 +10,7 @@ import img1 from "../../../../assets/images/certificate_images/NASSCOM.png";
 import img2 from "../../../../assets/images/certificate_images/NSDC.png";
 import img3 from "../../../../assets/images/certificate_images/ISO.png";
 import img4 from "../../../../assets/images/certificate_images/Skill_india.png";
-import sign from "../../../../assets/images/certificate_images/Zaheer_Sir_Signature 2.png";
+import sign from "../../../../assets/images/certificate_images/Director_Signature.png";
 import bgimg from "../../../../assets/images/certificate_images/internship-certificate_png.png";
 import badge from "../../../../assets/images/certificate_images/badge.png";
 import backgoundimg from "../../../../assets/images/certificate_images/InternHeading.png";

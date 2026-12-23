@@ -11,7 +11,7 @@ import { RiGlobalLine } from "react-icons/ri";
 import { IoIosCall } from "react-icons/io";
 import { ERPApi } from "../../../../serviceLayer/interceptor.jsx";
 import { useParams } from "react-router-dom";
-import sign from "../../../../assets/images/certificate_images/bhaskarsir-sign.png";
+import sign from "../../../../assets/images/certificate_images/Director_Signature.png";
 import { useLoaderData } from "react-router-dom";
 
 

@@ -118,6 +118,7 @@
   width: 150px;
   height: 71px;
   border-bottom: 1px black solid;
+  object-fit: contain;
 }
 
 /* Container for image sections */
