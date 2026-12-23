@@ -1,13 +1,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import "../../../../assets/css/CertificatePrint.css";
-import logo1 from "../../../../assets/images/certificate_images/Hologram-Sticker_png_Updated.png";
-import sign from "../../../../assets/images/certificate_images/Zaheer_Sir_Signature 2.png";
-import img1 from "../../../../assets/images/certificate_images/NASSCOM.png";
-import img2 from "../../../../assets/images/certificate_images/NSDC.png";
-import img3 from "../../../../assets/images/certificate_images/ISO.png";
-import img4 from "../../../../assets/images/certificate_images/Skill_india.png";
-import img5 from "../../../../assets/images/certificate_images/MSME_logo.png";
-import fgLogo from "../../../../assets/images/FG-LOGO.png";
+import sign from "../../../../assets/images/certificate_images/Director_Signature.png";
+import accreditationLogos from "../../../../assets/images/certificate_images/CourseCert_Accreditation_Logos.png";
+import fgLogo from "../../../../assets/images/certificate_images/CourseCert_FG_Logo.png";
 import { useReactToPrint } from "react-to-print";
 import { useParams } from "react-router-dom";
 import Button from "../../../components/button/Button";
@@ -86,15 +81,6 @@ const CertificatePrint = () => {
     }
   };
 
-  const getCourseFontSize = (courseLength) => {
-    if (courseLength <= 40) {
-      return "24px";
-    } else if (courseLength <= 24) {
-      return "16px";
-    } else {
-      return "22px";
-    }
-  };
 
   return (
     <div>
@@ -107,48 +93,32 @@ const CertificatePrint = () => {
       <div className="cert-page-wrap" ref={componentRef}>
         {certificatePrint && (
           <div className="cert-outer-box">
-            
-            <div className="cert-inner-box">
+            <div className="cert-sheet">
+              <div className="cert-inner-box">
+                <div className="cert-content-top">
+                  <img src={fgLogo} alt="Future Gen Technologies" className="cert-logo-img" />
 
-              {/* TOP CONTENT */}
-              <div className="cert-content-top">
+                  <h1 className="cert-title">
+                    COURSE COMPLETION
+                    <br />
+                    CERTIFICATE
+                  </h1>
 
-                {/* LOGO */}
-                <div className="cert-logo-section">
-                  <img src={fgLogo} alt="Future Gen Technologies Logo" className="cert-logo-img" />
-                </div>
+                  <p className="cert-certify-text">This is to certify that</p>
 
-                {/* CERTIFICATE HEADING */}
-                <div className="cert-heading-section">
-                  <h1 className="cert-title">CERTIFICATE</h1>
-                </div>
-
-                {/* CERTIFY TEXT */}
-                <div className="cert-certify-text">
-                  <p>This is to certify that</p>
-                </div>
-
-                {/* STUDENT NAME */}
-                <div className="cert-name-section">
-                  <h2
-                    className="cert-student-name"
-                    style={{ fontSize: getNameFontSize(certificatePrint?.name?.length || 0) }}
-                  >
-                    {certificatePrint?.name?.toUpperCase()}
-                  </h2>
-                  <div className="cert-name-underline"></div>
-                </div>
-
-                {/* COURSE COMPLETION PARAGRAPH */}
-                <div className="cert-body-text">
-                  <p>
-                    has successfully completed the{" "}&nbsp;
-                    <strong
-                      style={{ fontSize: getCourseFontSize(certificatePrint?.courses?.length || 0) }}
+                  <div className="cert-name-section">
+                    <h2
+                      className="cert-student-name"
+                      style={{ fontSize: getNameFontSize(certificatePrint?.name?.length || 0) }}
                     >
-                      {certificatePrint?.courses?.toUpperCase()}
-                    </strong>{" "}
-                    &nbsp;course during the period of{" "}
+                      {certificatePrint?.name?.toUpperCase()}
+                    </h2>
+                  </div>
+
+                  <p className="cert-body-text">
+                    has successfully completed the{" "}
+                    <strong>{certificatePrint?.courses?.toUpperCase()}</strong> course
+                    during the period of{" "}
                     <strong>
                       {formatDate(certificatePrint?.certificate_status?.[0]?.courseStartDate)}
                     </strong>{" "}
@@ -156,48 +126,37 @@ const CertificatePrint = () => {
                     <strong>
                       {formatDate(certificatePrint?.certificate_status?.[0]?.courseEndDate)}
                     </strong>{" "}
-                    and has successfully fulfilled the requirements of the prescribed training
-                    program, including practical training, hands-on exercises, and
-                    project-oriented learning.
+                    and has successfully fulfilled the requirements of the prescribed
+                    training program, including practical training, hands-on exercises,
+                    and project-oriented learning.
                   </p>
-                </div>
 
-                {/* CERTIFICATE ID */}
-                <div className="cert-id-section">
                   <p className="cert-id-text">
-                    Certificate ID: <strong>{certificatePrint?.registrationnumber}</strong>
+                    Certificate ID: {certificatePrint?.registrationnumber}
                   </p>
-                </div>
 
-                {/* DATE + DIRECTOR ROW */}
-                <div className="cert-sign-row">
-                  <div className="cert-sign-left">
-                    <div className="cert-sign-value">
-                      {new Date(certificatePrint?.certificate_status?.[0]?.issuedDate)
-                        .toLocaleDateString("en-GB")
-                        .replace(/\//g, ".")}
+                  <div className="cert-sign-row">
+                    <div className="cert-sign-block">
+                      <div className="cert-sign-value">
+                        {formatDate(certificatePrint?.certificate_status?.[0]?.issuedDate)}
+                      </div>
+                      <div className="cert-sign-line"></div>
+                      <div className="cert-sign-label">Date of Issue:</div>
                     </div>
-                    <div className="cert-sign-line"></div>
-                    <div className="cert-sign-label">Date of Issue:</div>
-                  </div>
-                  <div className="cert-sign-right">
-                    <img src={sign} alt="Director Signature" className="cert-sign-img" />
-                    <div className="cert-sign-line"></div>
-                    <div className="cert-sign-label">Director</div>
+                    <div className="cert-sign-block">
+                      <img src={sign} alt="Director Signature" className="cert-sign-img" />
+                      <div className="cert-sign-line"></div>
+                      <div className="cert-sign-label">Director</div>
+                    </div>
                   </div>
                 </div>
 
-              </div>{/* end cert-content-top */}
-
-              {/* BOTTOM LOGOS — anchored to bottom */}
-              <div className="cert-bottom-logos">
-                <img src={img2} className="cert-bottom-logo cert-nsdc" alt="NSDC" />
-                <img src={img3} className="cert-bottom-logo cert-iso" alt="ISO" />
-                <img src={img1} className="cert-bottom-logo cert-nasscom" alt="nasscom" />
-                <img src={img5} className="cert-bottom-logo cert-msme" alt="MSME" />
-                <img src={img4} className="cert-bottom-logo cert-skillindia" alt="Skill India" />
+                <img
+                  src={accreditationLogos}
+                  alt="NSDC, ISO 9001:2015, nasscom, MSME, Skill India"
+                  className="cert-bottom-logos"
+                />
               </div>
-
             </div>
           </div>
         )}

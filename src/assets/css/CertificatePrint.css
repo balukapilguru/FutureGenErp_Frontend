@@ -1,6 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+
 /* ============================================================
-   CertificatePrint.css — Reference Design Match
-   Only certificate layout/styles. All other styles unchanged.
+   CertificatePrint.css — Course Completion Certificate
+   Sized as an A4 page (794 x 1123 px @ 96dpi) so the screen
+   preview and the printed page are identical.
    ============================================================ */
 
 /* ---- Page wrapper (screen view) ---- */
@@ -13,31 +16,42 @@
   min-height: 100vh;
 }
 
-/* ---- Outer box: white card with double border ---- */
+/* ---- Outer navy frame ---- */
 .cert-outer-box {
-  width: 680px;
-  height: 900px;
-  background: #fff;
-  border: 2px solid #1a3a6b;
-  padding: 12px;
+  box-sizing: border-box;
+  width: 794px;
+  height: 1123px;
+  background: #203354;
+  padding: 39px 33px;
   position: relative;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
   display: flex;
   flex-direction: column;
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
+  color: #111;
 }
 
-/* ---- Inner box: second border — space-between pushes logos to bottom ---- */
-.cert-inner-box {
+/* ---- White sheet inside the navy frame ---- */
+.cert-sheet {
+  box-sizing: border-box;
   flex: 1;
-  border: 1.5px solid #1a3a6b;
+  background: #fff;
+  padding: 29px 30px;
+  display: flex;
+}
+
+/* ---- Thin navy border line ---- */
+.cert-inner-box {
+  box-sizing: border-box;
+  flex: 1;
+  border: 2px solid #1c2b45;
   display: flex;
   flex-direction: column;
-  justify-content: baseline;
-  align-items: stretch;
-  padding: 36px 48px 24px 38px;
+  align-items: center;
+  min-width: 0;
+  padding: 58px 35px 44px 35px;
 }
 
-/* ---- Top content wrapper ---- */
 .cert-content-top {
   display: flex;
   flex-direction: column;
@@ -46,207 +60,132 @@
 }
 
 /* ---- Logo ---- */
-.cert-logo-section {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 28px;
-  margin-top: 28px;
-}
-
 .cert-logo-img {
-  max-height: 90px;
-  max-width: 340px;
-  object-fit: contain;
+  display: block;
+  width: 484px;
+  height: auto;
+  margin: 0 auto;
 }
 
-/* ---- "CERTIFICATE" heading ---- */
-.cert-heading-section {
-  width: 80%;
-  text-align: center;
-  margin-bottom: 28px;
-}
-
+/* ---- Title ---- */
 .cert-title {
-  font-size: 38px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  color: #0c1929;
   font-family: "Times New Roman", Times, serif;
-  margin: 0;
-  line-height: 1.1;
+  font-size: 39px;
+  font-weight: 700;
+  line-height: 59px;
+  letter-spacing: 0.3px;
+  color: #000;
+  text-align: center;
+  margin: 39px 0 0 0;
 }
 
 /* ---- "This is to certify that" ---- */
 .cert-certify-text {
-  width: 100%;
+  font-size: 27px;
+  font-weight: 400;
+  color: #111;
   text-align: center;
-  margin-bottom: 28px;
+  margin: 28px 0 0 0;
+  line-height: 1.2;
 }
 
-.cert-certify-text p {
-  font-size: 18px;
-  color: #222;
-  font-weight: 500;
-  margin: 0;
-  font-family: "Georgia", serif;
-}
-
-/* ---- Student name ---- */
+/* ---- Student name + underline ---- */
 .cert-name-section {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 28px;
+  width: 463px;
+  margin-top: 47px;
+  text-align: center;
+  border-bottom: 1px solid #141414;
+  padding-bottom: 12px;
 }
 
 .cert-student-name {
+  font-family: "Lato", "Helvetica Neue", Arial, sans-serif;
   font-size: 30px;
-  font-weight: 800;
-  color: #1a5fa8;
-  letter-spacing: 2px;
-  text-align: center;
-  margin: 0 0 6px 0;
-  font-family: "Georgia", serif;
+  font-weight: 700;
+  color: #234080;
+  margin: 0;
+  line-height: 1.2;
   word-break: break-word;
-}
-
-.cert-name-underline {
-  width: 460px;
-  height: 1.5px;
-  background: #888;
-  margin: 0 auto;
 }
 
 /* ---- Body paragraph ---- */
 .cert-body-text {
-  width: 100%;
+  font-size: 16.3px;
+  line-height: 28px;
+  color: #111;
   text-align: center;
-  margin-bottom: 28px;
-  padding: 0 20px;
+  margin: 42px 0 0 0;
+  padding: 0 4px;
 }
 
-.cert-body-text p {
-  font-size: 15.5px;
-  color: #222;
-  line-height: 1.85;
-  margin: 0;
-  font-family: "", serif;
+.cert-body-text strong {
+  font-weight: 700;
 }
 
 /* ---- Certificate ID ---- */
-.cert-id-section {
-  width: 100%;
-  text-align: center;
-  margin-bottom: 44px;
-}
-
 .cert-id-text {
-  font-size: 17px;
-  color: #222;
-  margin: 0;
-  font-family: "", serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #111;
+  text-align: center;
+  margin: 46px 0 0 0;
+  line-height: 1.2;
 }
 
-/* ---- Date + Director row ---- */
+/* ---- Date of issue + Director ---- */
 .cert-sign-row {
+  box-sizing: border-box;
   width: 100%;
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 20px;
-  margin-bottom: 36px;
+  padding: 0 41px;
+  margin-top: 54px;
 }
 
-.cert-sign-left,
-.cert-sign-right {
+.cert-sign-block {
+  width: 101px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  min-width: 160px;
-}
-
-.cert-sign-right {
-  align-items: flex-end;
+  align-items: center;
 }
 
 .cert-sign-value {
-  font-size: 15px;
-  color: #222;
-  font-family: "", serif;
-  margin-bottom: 2px;
+  font-size: 16px;
+  color: #111;
+  line-height: 1;
+  margin-bottom: 13px;
+  white-space: nowrap;
 }
 
-.cert-sign-line {
-  width: 160px;
-  height: 1.5px;
-  background: #555;
-  margin-bottom: 4px;
-}
-
-.cert-sign-label {
-  font-size: 14px;
-  color: #555;
-  font-family: "Georgia", serif;
-}
-
-/* Signature image on Director side */
 .cert-sign-img {
-  width: 110px;
-  height: 42px;
+  display: block;
+  width: 120px;
+  height: 50px;
   object-fit: contain;
   margin-bottom: 2px;
 }
 
-/* ---- Bottom logos ---- */
+.cert-sign-line {
+  width: 101px;
+  height: 1px;
+  background: #222;
+}
+
+.cert-sign-label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  margin-top: 13px;
+  white-space: nowrap;
+}
+
+/* ---- Accreditation logos (anchored to the bottom) ---- */
 .cert-bottom-logos {
-  width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  gap: 28px;
-  /* border-top: 1px solid #ccc; */
-  /* padding-top: 16px; */
-  flex-wrap: nowrap;
-}
-
-.cert-bottom-logo {
-  object-fit: inherit;
-  flex-shrink: 0;
-}
-
-/* NSDC */
-.cert-nsdc {
-  height: 120px;
-  width: 120px;
-}
-
-/* ISO 9001:2015 badge */
-.cert-iso {
-  height: 90px;
-  width: 80px;
-}
-
-/* nasscom */
-.cert-nasscom {
-  height: 82px;
-  width: 80px;
-}
-
-/* MSME — government seal */
-.cert-msme {
-  height: 72px;
-  width: auto;
-}
-
-/* Skill India */
-.cert-skillindia {
-  height: 92px;
-  width: auto;
+  margin-top: auto;
+  width: 594px;
+  height: auto;
+  display: block;
 }
 
 /* ============================================================
@@ -284,10 +223,10 @@
   }
 
   .cert-outer-box {
-    width: 780px;
-    min-height: 1050px;
+    width: 210mm;
+    height: 297mm;
     box-shadow: none;
-    margin: 0 auto;
+    margin: 0;
     page-break-inside: avoid;
     break-inside: avoid;
   }
